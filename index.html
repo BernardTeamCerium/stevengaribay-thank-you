@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You | Steven Garibay, Retirement Income Planning Specialist</title>
+<meta name="description" content="A personal thank-you from Steven Garibay, Retirement Income Planning Specialist in Clearwater, FL.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B192C;
+    --ink: #0B1523;
+    --navy-deep: #07101C;
+    --gold: #C5A059;
+    --gold-light: #E2C889;
+    --gold-dark: #946E20;
+    --cream: #F2E7D3;
+    --cream-2: #F3EBD4;
+    --slate: #2D3A4B;
+    --muted: #506176;
+    --soft: #F4F6FA;
+    --line: #CBD5E1;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .serif { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .ic { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Hero ---------- */
+  .hero-shell { padding: clamp(8px, 1vw, 12px); }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    color: #FFFFFF;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(197, 160, 89, 0.16) 0%, rgba(11, 25, 44, 0) 45%),
+      radial-gradient(circle at 10% 90%, rgba(197, 160, 89, 0.08) 0%, rgba(11, 25, 44, 0) 40%),
+      linear-gradient(160deg, #0B192C 0%, #07101C 100%);
+    padding: 0 clamp(16px, 4vw, 56px) clamp(48px, 6vw, 88px);
+  }
+  .nav {
+    max-width: 1232px;
+    margin: clamp(10px, 1.4vw, 18px) auto 0;
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--ink);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 8px 8px clamp(18px, 2.4vw, 30px);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  }
+  .brand { display: flex; flex-direction: column; gap: 3px; text-decoration: none; line-height: 1; }
+  .brand-name { font-weight: 600; font-size: clamp(17px, 1.6vw, 20px); letter-spacing: -0.02em; color: var(--ink); }
+  .brand-sub { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: clamp(10px, 1.8vw, 22px); }
+  .nav-phone { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+    min-height: 54px; padding: 6px 6px 6px 22px;
+    border-radius: 999px; border: 0;
+    font: 600 16px/1.2 'Albert Sans', system-ui, sans-serif;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn .chip { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+  .btn-dark { background: var(--navy); color: #FFFFFF; }
+  .btn-dark .chip { background: var(--cream); color: var(--navy); }
+  .btn-light { background: #FFFFFF; color: var(--ink); }
+  .btn-light .chip { background: var(--navy); color: #FFFFFF; }
+  .btn-gold { background: linear-gradient(135deg, #E2C889 0%, #C5A059 100%); color: var(--navy); }
+  .btn-gold .chip { background: var(--navy); color: var(--gold-light); }
+
+  .hero-inner { max-width: 1080px; margin: 0 auto; padding-top: clamp(44px, 6vw, 84px); text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; color: var(--gold-light);
+  }
+  .eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    margin: 18px auto 14px;
+    font-weight: 500;
+    font-size: clamp(40px, 6.4vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  .hero h1 em { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; color: var(--gold-light); letter-spacing: -0.02em; }
+  .hero-lede { max-width: 640px; margin: 0 auto; font-size: clamp(16.5px, 1.5vw, 19px); line-height: 1.6; color: #CBD5E1; }
+
+  /* ---------- Video ---------- */
+  .video-card {
+    position: relative;
+    margin: clamp(32px, 4.5vw, 56px) auto 0;
+    max-width: 1000px;
+    border-radius: 24px;
+    padding: 10px;
+    background: linear-gradient(150deg, rgba(226, 200, 137, 0.45), rgba(226, 200, 137, 0.08) 40%, rgba(226, 200, 137, 0.3));
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 60px rgba(197, 160, 89, 0.12);
+  }
+  .video-frame { position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+  .video-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .play-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    background: linear-gradient(180deg, rgba(7, 16, 28, 0.05) 0%, rgba(7, 16, 28, 0.55) 100%);
+    border: 0; cursor: pointer; color: #FFFFFF; font: inherit;
+    transition: opacity .3s ease;
+  }
+  .play-overlay.hidden { opacity: 0; pointer-events: none; }
+  .play-btn {
+    width: clamp(72px, 9vw, 96px); height: clamp(72px, 9vw, 96px); border-radius: 50%;
+    background: linear-gradient(135deg, #E2C889 0%, #C5A059 100%);
+    color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 10px rgba(226, 200, 137, 0.22), 0 18px 40px rgba(0, 0, 0, 0.45);
+    transition: transform .2s ease;
+  }
+  .play-overlay:hover .play-btn { transform: scale(1.06); }
+  .play-label { font-weight: 600; font-size: 16px; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  .lower-third {
+    position: absolute; left: clamp(14px, 3vw, 32px); bottom: clamp(14px, 3vw, 32px);
+    display: flex; align-items: stretch; gap: 0;
+    pointer-events: none; z-index: 2;
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .lower-third .bar { width: 5px; background: var(--gold); border-radius: 3px 0 0 3px; }
+  .lower-third .txt {
+    background: rgba(11, 25, 44, 0.88);
+    backdrop-filter: blur(6px);
+    padding: 10px 18px 11px 14px;
+    border-radius: 0 10px 10px 0;
+    text-align: left;
+  }
+  .lower-third strong { display: block; font-size: clamp(15px, 1.7vw, 20px); font-weight: 600; letter-spacing: -0.01em; color: #FFFFFF; }
+  .lower-third span { display: block; margin-top: 2px; font-size: clamp(11px, 1.1vw, 13px); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
+  .lower-third.fade { opacity: 0; transform: translateY(8px); }
+  .video-caption { margin: 18px 0 0; font-size: 14px; color: #8A99AD; }
+
+  /* ---------- Message ---------- */
+  section { padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 40px); }
+  .message-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .portrait {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--soft);
+    box-shadow: 0 30px 60px -30px rgba(11, 21, 35, 0.45);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .portrait-tag {
+    position: absolute; left: 16px; right: 16px; bottom: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px; padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .portrait-tag strong { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .portrait-tag span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .portrait-tag .badge { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--cream-2); color: var(--navy); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark); }
+  h2.section-title {
+    margin: 12px 0 22px;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  h2.section-title em { font-family: 'Newsreader', Georgia, serif; font-style: italic; color: var(--gold-dark); letter-spacing: -0.02em; }
+  .letter p { margin: 0 0 18px; font-size: clamp(17px, 1.45vw, 19px); line-height: 1.7; color: var(--slate); }
+  .letter .signoff { margin-top: 28px; display: flex; flex-direction: column; gap: 4px; }
+  .letter .signature { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 34px; color: var(--navy); line-height: 1; }
+  .letter .sig-title { font-size: 14px; font-weight: 600; color: var(--gold); letter-spacing: .02em; }
+
+  /* ---------- Next steps ---------- */
+  .next { background: var(--soft); border-radius: 32px; margin: 0 clamp(8px, 1vw, 12px); }
+  .next-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 44px); }
+  .next-head h2.section-title { margin-bottom: 0; }
+  .next-head p { max-width: 440px; margin: 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 22px); }
+  .step {
+    background: #FFFFFF; border-radius: 24px; padding: clamp(24px, 2.6vw, 34px);
+    border: 1px solid #E2E8F0;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .step-num { display: flex; align-items: center; justify-content: space-between; }
+  .step-num span:first-child { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-dark); }
+  .step-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--navy); color: var(--gold-light); display: flex; align-items: center; justify-content: center; }
+  .step h3 { margin: 6px 0 0; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+  .step p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+  /* ---------- Contact ---------- */
+  .contact-card {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center;
+    background: var(--cream); border-radius: 28px;
+    padding: clamp(28px, 4vw, 56px);
+  }
+  .contact-card h2.section-title { margin-bottom: 12px; }
+  .contact-card > div > p { margin: 0 0 24px; font-size: 17.5px; line-height: 1.6; color: var(--slate); }
+  .contact-list { display: flex; flex-direction: column; gap: 12px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    background: #FFFFFF; border-radius: 18px; padding: 16px 18px;
+    text-decoration: none; color: var(--ink);
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  a.contact-item:hover { box-shadow: 0 10px 24px -14px rgba(11, 21, 35, 0.45); transform: translateY(-1px); }
+  .contact-item .ci { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold-light); display: flex; align-items: center; justify-content: center; flex: none; }
+  .contact-item small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .contact-item strong { display: block; font-size: 17px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+
+  /* ---------- Independence box (matches stevengaribay.com) ---------- */
+  #independence { padding: 0 clamp(10px, 2vw, 24px) clamp(24px, 3.5vw, 44px); }
+  .independence-card {
+    background: radial-gradient(circle at 92% 16%, rgba(197, 160, 89, 0.12) 0%, rgba(11, 25, 44, 0) 50%), linear-gradient(150deg, #0B192C 0%, #07101C 100%);
+    border: 1px solid rgba(226, 200, 137, 0.28);
+    border-radius: 24px;
+    padding: clamp(22px, 2.8vw, 36px) clamp(20px, 3.2vw, 42px);
+    box-shadow: 0 20px 48px -16px rgba(5, 13, 24, 0.65), 0 0 35px rgba(197, 160, 89, 0.08);
+    position: relative; overflow: hidden;
+  }
+  .independence-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(226, 200, 137, 0.4) 30%, rgba(226, 200, 137, 0.15) 70%, transparent 100%);
+  }
+  .independence-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .independence-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #F3EBD4; color: #0B192C; border-radius: 999px; padding: 5px 14px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    flex-shrink: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  .independence-logo-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; }
+  .independence-logo-wrap img { width: clamp(120px, 12vw, 155px); height: auto; display: block; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45)); }
+  .independence-title { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size: clamp(24px, 2.7vw, 36px); font-weight: 600; color: #FFFFFF; margin: 0 0 10px; line-height: 1.18; letter-spacing: -0.02em; }
+  .independence-desc { font-size: clamp(14.5px, 1.2vw, 16px); color: #CBD5E1; line-height: 1.6; max-width: 920px; margin: 0 0 20px; }
+  .independence-divider { height: 1px; background: rgba(226, 200, 137, 0.2); margin: 0 0 20px; border: none; }
+  .independence-features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px clamp(16px, 2.5vw, 32px); }
+  .independence-feature-item { display: flex; align-items: flex-start; gap: 11px; }
+  .independence-check-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(197, 160, 89, 0.22); border: 1px solid rgba(226, 200, 137, 0.5); color: #E2C889;
+    display: flex; align-items: center; justify-content: center; flex: none; margin-top: 2px;
+  }
+  .independence-feature-text h4 { margin: 0 0 3px; font-size: 15.5px; font-weight: 600; color: #FFFFFF; line-height: 1.25; letter-spacing: -0.015em; }
+  .independence-feature-text p { margin: 0; font-size: 13.5px; color: #94A3B8; line-height: 1.45; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 0 clamp(8px, 1vw, 12px) clamp(8px, 1vw, 12px); }
+  .foot { background: var(--soft); border-radius: 32px; color: var(--slate); }
+  .foot-inner { max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) clamp(16px, 4vw, 40px) 32px; display: flex; flex-direction: column; gap: 28px; }
+  .foot-name { font-weight: 600; font-size: clamp(42px, 7.4vw, 112px); letter-spacing: -0.055em; color: var(--navy); line-height: 1; }
+  .foot-sub { font-size: 15.5px; font-weight: 600; color: var(--gold); margin-top: 8px; }
+  .foot-meta { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15.5px; font-weight: 600; }
+  .foot-meta a { text-decoration: none; }
+  .foot-meta a:hover { color: var(--gold-dark); }
+  .disclosure h5 { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+  .disclosure p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--muted); max-width: 1100px; }
+  .copyright { font-size: 13.5px; color: #708096; }
+
+  /* ---------- Reveal ---------- */
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .message-grid, .contact-card { grid-template-columns: 1fr; }
+    .portrait { max-width: 460px; aspect-ratio: 1 / 1.05; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-phone span, .nav .btn .label-long { display: none; }
+    .independence-card { border-radius: 20px; padding: 18px 16px 16px; }
+    .independence-top-bar { margin-bottom: 10px; gap: 10px; }
+    .independence-badge { font-size: 10.5px; padding: 4px 10px; gap: 5px; }
+    .independence-logo-wrap img { width: 100px; }
+    .independence-title { font-size: clamp(20px, 5.2vw, 24px); margin: 0 0 8px; line-height: 1.22; }
+    .independence-desc { font-size: 13.5px; line-height: 1.5; margin: 0 0 14px; }
+    .independence-divider { margin: 0 0 14px; }
+    .independence-features-grid { grid-template-columns: 1fr; gap: 10px; }
+    .independence-feature-item { gap: 10px; }
+    .independence-feature-text h4 { font-size: 14.5px; }
+    .independence-feature-text p { font-size: 12.5px; }
+  }
+  @media (max-width: 560px) {
+    .hero { border-radius: 24px; }
+    .nav { padding-left: 16px; }
+    .brand-sub { font-size: 9px; letter-spacing: .1em; }
+    .nav .btn { padding: 6px; min-height: 48px; }
+    .nav .btn .label { display: none; }
+    .nav .btn .chip { width: 36px; height: 36px; }
+    .nav-phone { width: 44px; height: 44px; border-radius: 50%; justify-content: center; background: var(--soft); }
+    .video-card { padding: 6px; border-radius: 18px; }
+    .video-frame { border-radius: 13px; }
+    .lower-third .txt { padding: 7px 12px 8px 10px; }
+    .play-label { display: none; }
+    .lower-third { left: 10px; bottom: 10px; }
+    .lower-third span { font-size: 9.5px; letter-spacing: .06em; }
+    .portrait-tag .badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO + VIDEO ================= -->
+<div class="hero-shell">
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="https://stevengaribay.com/">
+        <span class="brand-name">Steven Garibay</span>
+        <span class="brand-sub">Retirement Income Planning</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-phone" href="tel:+18059010650" aria-label="Call (805) 901-0650">
+          <svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(805) 901-0650</span>
+        </a>
+        <a class="btn btn-dark" href="mailto:sgaribay@alliedelite.com">
+          <span class="label">Email Steven</span>
+          <span class="chip" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="17" height="17"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <span class="eyebrow">A Personal Message from Steven Garibay</span>
+      <h1>Thank you for <em>trusting us.</em></h1>
+      <p class="hero-lede">We're honored to have you as a client. Press play for a quick personal note from Steven.</p>
+
+      <div class="video-card">
+        <div class="video-frame">
+          <video id="thanks-video" preload="metadata" playsinline poster="assets/images/video-poster.jpg">
+            <source src="assets/video/steven-thank-you.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+          <div class="lower-third" id="lower-third">
+            <div class="bar"></div>
+            <div class="txt">
+              <strong>Steven Garibay</strong>
+              <span>Retirement Income Planning Specialist</span>
+            </div>
+          </div>
+          <button class="play-overlay" id="play-overlay" type="button" aria-label="Play Steven's thank-you video">
+            <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
+            <span class="play-label">Watch Steven's Thank-You</span>
+          </button>
+        </div>
+      </div>
+      <p class="video-caption">U.S. Marine Corps Veteran · 17+ Years in Financial Services · Clearwater, FL</p>
+    </div>
+  </header>
+</div>
+
+<!-- ================= PERSONAL MESSAGE ================= -->
+<section aria-labelledby="msg-title">
+  <div class="wrap message-grid">
+    <div class="portrait rv">
+      <img src="assets/images/steven-office.jpg" alt="Steven Garibay in his Clearwater office" loading="lazy">
+      <div class="portrait-tag">
+        <div>
+          <strong>Steven Garibay</strong>
+          <span>Retirement Income Planning Specialist</span>
+        </div>
+        <span class="badge">Clearwater, FL</span>
+      </div>
+    </div>
+    <div class="letter rv">
+      <span class="kicker">From Steven, Personally</span>
+      <h2 class="section-title" id="msg-title">We're glad to have you <em>as a client.</em></h2>
+      <p>Hi, it's Steven Garibay. I just wanted to personally thank you for choosing to work with us. We appreciate the trust you've placed in our team, and we're glad to have you as a client.</p>
+      <p>We look forward to getting to know you better and helping you work toward the financial goals that matter most to you. As life changes, we'll be here to answer your questions and help you think through what's next.</p>
+      <p>Thank you again for trusting us. We look forward to working with you for many years to come.</p>
+      <div class="signoff">
+        <span class="signature">Steven Garibay</span>
+        <span class="sig-title">Retirement Income Planning Specialist</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT HAPPENS NEXT ================= -->
+<section class="next" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="next-head rv">
+      <div>
+        <span class="kicker">What Happens Next</span>
+        <h2 class="section-title" id="next-title">Your path <em>forward.</em></h2>
+      </div>
+      <p>A disciplined, transparent process — built around your goals and designed to grow with you as life changes.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <div class="step-num"><span>Step 01</span>
+          <span class="step-icon"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        </div>
+        <h3>Getting to Know You</h3>
+        <p>We'll take the time to understand your situation, your family, and the retirement vision that matters most to you.</p>
+      </div>
+      <div class="step rv">
+        <div class="step-num"><span>Step 02</span>
+          <span class="step-icon"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        </div>
+        <h3>Building Your Blueprint</h3>
+        <p>Steven reviews your income needs, timeline, and risks, then walks you through a clear, easy-to-understand strategy.</p>
+      </div>
+      <div class="step rv">
+        <div class="step-num"><span>Step 03</span>
+          <span class="step-icon"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        </div>
+        <h3>A Long-Term Partnership</h3>
+        <p>As life changes, we'll be here with regular check-ins to answer your questions and help you think through what's next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card rv">
+      <div>
+        <span class="kicker">Questions? We're Here.</span>
+        <h2 class="section-title" id="contact-title">Reach Steven <em>directly.</em></h2>
+        <p>Whether it's a quick question or something bigger on your mind, you can always reach out. We serve clients virtually nationwide from our Clearwater, FL office.</p>
+        <a class="btn btn-dark" href="tel:+18059010650">
+          <span>Call (805) 901-0650</span>
+          <span class="chip" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="17" height="17"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+        </a>
+      </div>
+      <div class="contact-list">
+        <a class="contact-item" href="tel:+18059010650">
+          <span class="ci"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span><small>Phone</small><strong>(805) 901-0650</strong></span>
+        </a>
+        <a class="contact-item" href="mailto:sgaribay@alliedelite.com">
+          <span class="ci"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <span><small>Email</small><strong>sgaribay@alliedelite.com</strong></span>
+        </a>
+        <div class="contact-item">
+          <span class="ci"><svg class="ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span><small>Location</small><strong>Clearwater, FL</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDEPENDENCE (from stevengaribay.com) ================= -->
+<section id="independence" aria-labelledby="independence-title">
+  <div class="wrap">
+    <div class="independence-card rv">
+      <div class="independence-top-bar">
+        <div class="independence-badge">
+          <svg class="ic" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="stroke-width: 2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Independent Financial Advisor</span>
+        </div>
+        <div class="independence-logo-wrap">
+          <img src="assets/images/allied-elite-logo.png" alt="Allied Elite Financial" loading="lazy">
+        </div>
+      </div>
+      <h2 class="independence-title" id="independence-title">True Independence. Pure Client Commitment.</h2>
+      <p class="independence-desc">As an independent advisor with Allied Elite, Steven Garibay is free from proprietary product mandates or corporate sales quotas. Every strategy, recommendation, and portfolio structure is chosen with 100% objectivity to serve your family's unique priorities.</p>
+      <div class="independence-divider"></div>
+      <div class="independence-features-grid">
+        <div class="independence-feature-item">
+          <span class="independence-check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="independence-feature-text"><h4>100% Unbiased Advice</h4><p>No proprietary products or sales quotas</p></div>
+        </div>
+        <div class="independence-feature-item">
+          <span class="independence-check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="independence-feature-text"><h4>Fiduciary Alignment</h4><p>Your best interests come first without compromise</p></div>
+        </div>
+        <div class="independence-feature-item">
+          <span class="independence-check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div class="independence-feature-text"><h4>Transparent Structure</h4><p>Zero hidden surprises or complex fee schemes</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-name">Steven Garibay</div>
+        <div class="foot-sub">Retirement Income Planning Specialist</div>
+      </div>
+      <div class="foot-meta">
+        <a href="tel:+18059010650">(805) 901-0650</a>
+        <a href="mailto:sgaribay@alliedelite.com">sgaribay@alliedelite.com</a>
+        <span>Clearwater, FL</span>
+        <a href="https://stevengaribay.com/">stevengaribay.com</a>
+      </div>
+      <div class="disclosure">
+        <h5>Educational Purpose &amp; Compliance Disclosure</h5>
+        <p>All content on this site is for educational and informational purposes only. Advisory and insurance services offered through Allied Elite. Academic degrees reflect completion at California Coast University. Military service reference does not imply endorsement by the U.S. Marine Corps or Department of Defense. Product guarantees are backed solely by the financial strength and claims-paying ability of the issuing insurance company. Past performance is no guarantee of future results.</p>
+      </div>
+      <div class="copyright">&copy; <span id="yr">2026</span> Steven Garibay, Retirement Income Planning Specialist. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var video = document.getElementById('thanks-video');
+    var overlay = document.getElementById('play-overlay');
+    var lowerThird = document.getElementById('lower-third');
+    var ltTimer;
+
+    overlay.addEventListener('click', function () {
+      video.setAttribute('controls', '');
+      video.play();
+    });
+    video.addEventListener('play', function () {
+      overlay.classList.add('hidden');
+      lowerThird.classList.remove('fade');
+      clearTimeout(ltTimer);
+      // Keep the on-screen name visible for the first few seconds, as in the script.
+      if (video.currentTime < 1) {
+        ltTimer = setTimeout(function () { lowerThird.classList.add('fade'); }, 7000);
+      } else {
+        lowerThird.classList.add('fade');
+      }
+    });
+    video.addEventListener('ended', function () {
+      overlay.classList.remove('hidden');
+      overlay.querySelector('.play-label').textContent = 'Watch Again';
+      lowerThird.classList.remove('fade');
+      video.removeAttribute('controls');
+      video.currentTime = 0;
+    });
+
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    var els = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+</script>
+</body>
+</html>
