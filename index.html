@@ -132,23 +132,6 @@
   }
   .play-overlay:hover .play-btn { transform: scale(1.06); }
   .play-label { font-weight: 600; font-size: 16px; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
-  .lower-third {
-    position: absolute; left: clamp(14px, 3vw, 32px); bottom: clamp(14px, 3vw, 32px);
-    display: flex; align-items: stretch; gap: 0;
-    pointer-events: none; z-index: 2;
-    transition: opacity .5s ease, transform .5s ease;
-  }
-  .lower-third .bar { width: 5px; background: var(--gold); border-radius: 3px 0 0 3px; }
-  .lower-third .txt {
-    background: rgba(11, 25, 44, 0.88);
-    backdrop-filter: blur(6px);
-    padding: 10px 18px 11px 14px;
-    border-radius: 0 10px 10px 0;
-    text-align: left;
-  }
-  .lower-third strong { display: block; font-size: clamp(15px, 1.7vw, 20px); font-weight: 600; letter-spacing: -0.01em; color: #FFFFFF; }
-  .lower-third span { display: block; margin-top: 2px; font-size: clamp(11px, 1.1vw, 13px); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
-  .lower-third.fade { opacity: 0; transform: translateY(8px); }
   .video-caption { margin: 18px 0 0; font-size: 14px; color: #8A99AD; }
 
   /* ---------- Message ---------- */
@@ -313,10 +296,7 @@
     .nav-phone { width: 44px; height: 44px; border-radius: 50%; justify-content: center; background: var(--soft); }
     .video-card { padding: 6px; border-radius: 18px; }
     .video-frame { border-radius: 13px; }
-    .lower-third .txt { padding: 7px 12px 8px 10px; }
     .play-label { display: none; }
-    .lower-third { left: 10px; bottom: 10px; }
-    .lower-third span { font-size: 9.5px; letter-spacing: .06em; }
     .portrait-tag .badge { display: none; }
   }
 </style>
@@ -350,17 +330,10 @@
 
       <div class="video-card">
         <div class="video-frame">
-          <video id="thanks-video" preload="metadata" playsinline poster="assets/images/video-poster.jpg">
-            <source src="assets/video/steven-thank-you.mp4" type="video/mp4">
+          <video id="thanks-video" preload="metadata" playsinline poster="assets/images/video-poster.jpg?v=2">
+            <source src="assets/video/steven-thank-you-v2.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video>
-          <div class="lower-third" id="lower-third">
-            <div class="bar"></div>
-            <div class="txt">
-              <strong>Steven Garibay</strong>
-              <span>Retirement Income Planning Specialist</span>
-            </div>
-          </div>
           <button class="play-overlay" id="play-overlay" type="button" aria-label="Play Steven's thank-you video">
             <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
             <span class="play-label">Watch Steven's Thank-You</span>
@@ -527,8 +500,6 @@
   (function () {
     var video = document.getElementById('thanks-video');
     var overlay = document.getElementById('play-overlay');
-    var lowerThird = document.getElementById('lower-third');
-    var ltTimer;
 
     overlay.addEventListener('click', function () {
       video.setAttribute('controls', '');
@@ -536,19 +507,10 @@
     });
     video.addEventListener('play', function () {
       overlay.classList.add('hidden');
-      lowerThird.classList.remove('fade');
-      clearTimeout(ltTimer);
-      // Keep the on-screen name visible for the first few seconds, as in the script.
-      if (video.currentTime < 1) {
-        ltTimer = setTimeout(function () { lowerThird.classList.add('fade'); }, 7000);
-      } else {
-        lowerThird.classList.add('fade');
-      }
     });
     video.addEventListener('ended', function () {
       overlay.classList.remove('hidden');
       overlay.querySelector('.play-label').textContent = 'Watch Again';
-      lowerThird.classList.remove('fade');
       video.removeAttribute('controls');
       video.currentTime = 0;
     });
