@@ -132,6 +132,20 @@
   }
   .play-overlay:hover .play-btn { transform: scale(1.06); }
   .play-label { font-weight: 600; font-size: 16px; letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+  .sound-btn {
+    position: absolute; top: clamp(12px, 2vw, 22px); right: clamp(12px, 2vw, 22px); z-index: 3;
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 11px 18px 11px 14px; border: 0; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(135deg, #E2C889 0%, #C5A059 100%); color: var(--navy);
+    font: 700 15px/1 'Albert Sans', system-ui, sans-serif; letter-spacing: .01em;
+    box-shadow: 0 0 0 6px rgba(226, 200, 137, 0.22), 0 10px 24px rgba(0, 0, 0, 0.45);
+    animation: soundPulse 2.2s ease-in-out infinite;
+    transition: opacity .3s ease, transform .2s ease;
+  }
+  .sound-btn:hover { transform: scale(1.04); }
+  .sound-btn.hidden { opacity: 0; pointer-events: none; animation: none; }
+  @keyframes soundPulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(226, 200, 137, 0.22), 0 10px 24px rgba(0,0,0,.45); } 50% { box-shadow: 0 0 0 12px rgba(226, 200, 137, 0.08), 0 10px 24px rgba(0,0,0,.45); } }
+  @media (prefers-reduced-motion: reduce) { .sound-btn { animation: none; } }
   .video-caption { margin: 18px 0 0; font-size: 14px; color: #8A99AD; }
 
   /* ---------- Message ---------- */
@@ -297,6 +311,7 @@
     .video-card { padding: 6px; border-radius: 18px; }
     .video-frame { border-radius: 13px; }
     .play-label { display: none; }
+    .sound-btn { font-size: 13px; padding: 9px 14px 9px 11px; }
     .portrait-tag .badge { display: none; }
   }
 </style>
@@ -326,17 +341,21 @@
     <div class="hero-inner">
       <span class="eyebrow">A Personal Message from Steven Garibay</span>
       <h1>Thank You for <em>Trusting Us.</em></h1>
-      <p class="hero-lede">We're honored to have you as a client. Press play for a quick personal note from Steven.</p>
+      <p class="hero-lede">We're honored to have you as a client. Here's a quick personal note from Steven.</p>
 
       <div class="video-card">
         <div class="video-frame">
-          <video id="thanks-video" preload="metadata" playsinline poster="assets/images/video-poster.jpg?v=2">
-            <source src="assets/video/steven-thank-you-v2.mp4" type="video/mp4">
+          <video id="thanks-video" autoplay muted playsinline preload="auto" poster="assets/images/video-poster.jpg?v=3">
+            <source src="assets/video/steven-thank-you-final.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video>
           <button class="play-overlay" id="play-overlay" type="button" aria-label="Play Steven's thank-you video">
             <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>
             <span class="play-label">Watch Steven's Thank-You</span>
+          </button>
+          <button class="sound-btn hidden" id="sound-btn" type="button" aria-label="Turn sound on and play Steven's message from the start">
+            <svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>
+            <span>Tap for Sound</span>
           </button>
         </div>
       </div>
@@ -500,15 +519,40 @@
   (function () {
     var video = document.getElementById('thanks-video');
     var overlay = document.getElementById('play-overlay');
+    var soundBtn = document.getElementById('sound-btn');
 
-    overlay.addEventListener('click', function () {
+    // Start hidden; show the big play button only if the browser blocks autoplay.
+    overlay.classList.add('hidden');
+
+    function playWithSound() {
+      video.muted = false;
+      video.currentTime = 0;
       video.setAttribute('controls', '');
-      video.play();
-    });
-    video.addEventListener('play', function () {
+      soundBtn.classList.add('hidden');
       overlay.classList.add('hidden');
+      video.play();
+    }
+
+    // Browsers only allow autoplay when muted, so start muted and offer sound.
+    video.muted = true;
+    var attempt = video.play();
+    if (attempt && attempt.then) {
+      attempt.then(function () {
+        soundBtn.classList.remove('hidden');
+      }).catch(function () {
+        overlay.classList.remove('hidden');
+      });
+    } else {
+      soundBtn.classList.remove('hidden');
+    }
+
+    soundBtn.addEventListener('click', playWithSound);
+    overlay.addEventListener('click', playWithSound);
+    video.addEventListener('volumechange', function () {
+      if (!video.muted) soundBtn.classList.add('hidden');
     });
     video.addEventListener('ended', function () {
+      soundBtn.classList.add('hidden');
       overlay.classList.remove('hidden');
       overlay.querySelector('.play-label').textContent = 'Watch Again';
       video.removeAttribute('controls');
