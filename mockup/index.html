@@ -155,7 +155,26 @@
   /* ---------- Video stage ---------- */
   .stage { position: relative; max-width: 1140px; margin: clamp(44px, 5vw, 64px) auto 0; }
   .stage-glow { position: absolute; inset: 8% 6% -6%; background: radial-gradient(closest-side, rgba(197, 160, 89, .28), rgba(197, 160, 89, 0)); filter: blur(30px); z-index: 0; }
-  .stage-box { position: relative; }
+  .stage-box { position: relative; aspect-ratio: 16 / 9; }
+  .stage-box .stage-frame { position: absolute; inset: 0; }
+  .stage-box .stage-inner { aspect-ratio: auto; height: 100%; }
+  .dock-close {
+    display: none; position: absolute; top: -12px; right: -12px; z-index: 5;
+    width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--gold-light); color: var(--navy); box-shadow: 0 6px 16px rgba(0,0,0,.4);
+    align-items: center; justify-content: center;
+  }
+  .stage-frame.docked {
+    position: fixed; inset: auto clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) auto;
+    width: clamp(260px, 26vw, 380px); height: auto; aspect-ratio: 16 / 9; z-index: 60;
+    box-shadow: 0 24px 60px -10px rgba(0, 0, 0, .7);
+    animation: dockIn .45s var(--ease);
+  }
+  .stage-frame.docked .stage-inner { border-radius: 16px; }
+  .stage-frame.docked .dock-close { display: flex; }
+  .stage-frame.docked .stage-tag { display: none; }
+  @keyframes dockIn { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
+  .note .salutation { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(22px, 2vw, 27px); color: var(--gold-dark); margin: 0 0 10px; }
   .stage-frame {
     position: relative; z-index: 1;
     padding: 1px; border-radius: 26px;
@@ -565,8 +584,8 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-head">
-      <span class="hero-eyebrow rv"><span class="pulse"></span>A Personal Message from Steven Garibay</span>
-      <h1 class="rv d1"><span class="line">Thank You for</span><span class="line"><em>Trusting Us.</em></span></h1>
+      <span class="hero-eyebrow rv"><span class="pulse"></span><span id="eyebrow-text">A Personal Message from Steven Garibay</span></span>
+      <h1 class="rv d1"><span class="line">Thank You for</span><span class="line"><em>Trusting Us<span id="h1-name"></span>.</em></span></h1>
       <p class="hero-lede rv d2">We're honored to welcome you as a client. Here's a quick personal note from Steven.</p>
     </div>
 
@@ -575,7 +594,10 @@
       <div class="stage-box">
       <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
       <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-      <div class="stage-frame">
+      <div class="stage-frame" id="stage-frame">
+        <button class="dock-close" id="dock-close" type="button" aria-label="Close mini player">
+          <svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
         <div class="stage-inner">
           <video id="thanks-video" autoplay muted playsinline preload="auto" poster="assets/video-poster-1080p.jpg">
             <source src="assets/steven-thank-you-1080p.mp4" type="video/mp4">
@@ -602,7 +624,7 @@
 
     <div class="creds">
       <div class="cred rv"><b>USMC</b><span>U.S. Marine Corps Veteran — duty, integrity and discipline</span></div>
-      <div class="cred rv d1"><b>17<small>+</small></b><span>Years of financial services expertise</span></div>
+      <div class="cred rv d1"><b><span class="count" data-to="17">17</span><small>+</small></b><span>Years of financial services expertise</span></div>
       <div class="cred rv d2"><b>Awards</b><span>Multiple industry performance and excellence awards</span></div>
       <div class="cred rv d3"><b>Nationwide</b><span>Clients served virtually from Clearwater, FL</span></div>
     </div>
@@ -631,12 +653,13 @@
       <span class="kicker">From Steven, Personally</span>
       <h2 class="title" id="letter-title">We're Glad to Have You <em>as a Client.</em></h2>
       <div class="body">
+        <p class="salutation" id="salutation" hidden></p>
         <p class="lead">Hi, it's Steven Garibay. I just wanted to personally thank you for choosing to work with us.</p>
         <p>We appreciate the trust you've placed in our team, and we're glad to have you as a client. We look forward to getting to know you better and helping you work toward the financial goals that matter most to you.</p>
         <p>As life changes, we'll be here to answer your questions and help you think through what's next. Thank you again for trusting us. We look forward to working with you for many years to come.</p>
       </div>
       <div class="sign">
-        <span class="avatar"><img src="assets/steven-portrait.jpg" alt="Steven Garibay" loading="lazy"></span>
+        <span class="avatar"><img src="assets/steven-portrait.jpg?v=2" alt="Steven Garibay" loading="lazy"></span>
         <div>
           <span class="signature">Steven Garibay</span>
           <span class="sig-title">Retirement Income Planning Specialist</span>
@@ -689,7 +712,7 @@
       <p>Your strategy is built to help safeguard your wealth through four key focus areas.</p>
     </div>
     <figure class="quote-band rv" style="margin-left:0;margin-right:0">
-      <span class="avatar"><img src="assets/steven-portrait.jpg" alt="Steven Garibay" loading="lazy"></span>
+      <span class="avatar"><img src="assets/steven-portrait.jpg?v=2" alt="Steven Garibay" loading="lazy"></span>
       <blockquote style="margin:0">
         <p>“Serving in the United States Marine Corps taught me that duty, integrity, and discipline are non-negotiable. I bring those exact same principles to protecting my clients’ hard-earned retirement assets.”</p>
         <cite>Steven Garibay · U.S. Marine Corps Veteran</cite>
@@ -861,6 +884,53 @@
       tag.style.opacity = '';
       video.currentTime = 0;
       bar.style.width = '0';
+    });
+
+    // ----- Personal greeting from ?name=First -----
+    try {
+      var raw = new URLSearchParams(window.location.search).get('name') || '';
+      var name = raw.split(/[^A-Za-z\u00C0-\u024F' -]/)[0].trim().replace(/[^A-Za-z\u00C0-\u024F' -]/g, '').replace(/\s+/g, ' ').slice(0, 30);
+      if (name) {
+        name = name.split(' ').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+        document.getElementById('eyebrow-text').textContent = 'A Personal Message for ' + name;
+        document.getElementById('h1-name').textContent = ', ' + name;
+        var sal = document.getElementById('salutation');
+        sal.textContent = 'Dear ' + name + ',';
+        sal.hidden = false;
+        document.title = 'Thank You, ' + name + ' | Steven Garibay';
+      }
+    } catch (e) {}
+
+    // ----- Mini player: keep playing in the corner when scrolled away -----
+    var frame = document.getElementById('stage-frame');
+    var box = frame.parentNode;
+    var dismissed = false;
+    function setDock(on) { frame.classList.toggle('docked', on); }
+    document.getElementById('dock-close').addEventListener('click', function (e) {
+      e.stopPropagation(); dismissed = true; setDock(false); video.pause();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var visible = entries[0].isIntersecting;
+        if (visible) { setDock(false); }
+        else if (!video.paused && !video.muted && !dismissed) { setDock(true); }
+      }, { threshold: 0.35 }).observe(box);
+    }
+    video.addEventListener('ended', function () { setDock(false); });
+    video.addEventListener('play', function () { dismissed = false; });
+
+    // ----- Count-up numbers -----
+    document.querySelectorAll('.count').forEach(function (el) {
+      var to = +el.getAttribute('data-to'); el.textContent = '0';
+      var run = function () {
+        var t0 = null;
+        function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      };
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .6 });
+        o.observe(el);
+      } else { el.textContent = to; }
     });
 
     // ----- Save contact (vCard) -----
